@@ -217,7 +217,7 @@ section{padding:clamp(64px,9vw,110px) 0}
 .bg-alt{background:var(--surface-2)}
 
 /* ============================================================
-   CARDS SERVIÇO
+   CARDS SERVIÇO (atualizado — sem preço/duração)
    ============================================================ */
 .grid{display:grid; gap:22px}
 .grid-3{grid-template-columns:repeat(3,1fr)}
@@ -230,28 +230,48 @@ section{padding:clamp(64px,9vw,110px) 0}
   background:var(--surface); border:1px solid var(--border);
   border-radius:var(--radius); overflow:hidden;
   transition:all .4s var(--ease); position:relative;
+  display:flex; flex-direction:column;
 }
 .service-card:hover{transform:translateY(-6px); box-shadow:var(--shadow-md); border-color:color-mix(in srgb,var(--gold) 40%,var(--border))}
-.service-card-img{aspect-ratio:4/3; overflow:hidden; position:relative}
-.service-card-img img{width:100%; height:100%; object-fit:cover; transition:transform .8s var(--ease)}
-.service-card:hover .service-card-img img{transform:scale(1.06)}
-.service-card-body{padding:22px}
-.service-card-body h3{margin-bottom:.4rem}
-.service-card-body .desc{color:var(--muted); font-size:.92rem; font-weight:300; margin-bottom:1rem; min-height:2.6em}
-.service-meta{
-  display:flex; justify-content:space-between; align-items:center;
-  padding-top:1rem; border-top:1px solid var(--border);
+.service-card-body{padding:26px 26px 24px; display:flex; flex-direction:column; flex:1}
+.service-card-body h3{
+  margin-bottom:.6rem;
+  font-size:clamp(1.4rem, 2.2vw, 1.8rem);
+  letter-spacing:-.005em;
 }
-.service-meta .price{font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-weight:600; color:var(--gold)}
-.service-meta .duration{font-size:.78rem; color:var(--muted); letter-spacing:.04em}
+.service-card-body .desc{
+  color:var(--muted);
+  font-size:.96rem;
+  font-weight:300;
+  line-height:1.65;
+  margin-bottom:1.4rem;
+  min-height:3.3em;
+  flex:1;
+}
+.service-meta{
+  display:flex; align-items:center; gap:.5rem; flex-wrap:wrap;
+  padding-top:1.1rem; border-top:1px solid var(--border);
+}
+.service-meta .pro-label{
+  display:inline-flex; align-items:center; gap:.4rem;
+  font-family:'Jost',sans-serif; font-size:.75rem; font-weight:500;
+  letter-spacing:.08em; text-transform:uppercase;
+  color:var(--gold-deep);
+  padding:.42rem .9rem; border-radius:999px;
+  background:color-mix(in srgb,var(--gold) 8%,transparent);
+  border:1px solid color-mix(in srgb,var(--gold) 22%,transparent);
+  white-space:nowrap;
+}
+[data-theme="dark"] .service-meta .pro-label{
+  color:var(--gold-soft);
+  background:color-mix(in srgb,var(--gold) 12%,transparent);
+}
 .badge{
   position:absolute; top:14px; right:14px; padding:.32rem .75rem;
   border-radius:999px; font-size:.68rem; font-weight:500;
   letter-spacing:.06em; text-transform:uppercase; backdrop-filter:blur(8px);
 }
 .badge-consult{background:rgba(196,139,139,.15); color:var(--rose); border:1px solid rgba(196,139,139,.3)}
-.badge-demo{background:rgba(176,141,87,.14); color:var(--gold-deep); border:1px solid rgba(176,141,87,.3)}
-[data-theme="dark"] .badge-demo{color:var(--gold-soft)}
 
 /* ============================================================
    EQUIPE
@@ -344,9 +364,7 @@ section{padding:clamp(64px,9vw,110px) 0}
 .step-dot.current .label{color:var(--gold); font-weight:500}
 @media(max-width:640px){.step-dot .label{font-size:.6rem}}
 
-.booking-panel{
-  max-width:900px; margin:0 auto; padding:0 24px;
-}
+.booking-panel{max-width:900px; margin:0 auto; padding:0 24px}
 .booking-panel h2{font-size:clamp(1.6rem,3vw,2.2rem); margin-bottom:.6rem}
 .booking-panel .subtitle{color:var(--muted); font-size:.95rem; margin-bottom:2rem; font-weight:300}
 
@@ -359,13 +377,14 @@ section{padding:clamp(64px,9vw,110px) 0}
 .cat-tab:hover{border-color:var(--gold); color:var(--gold)}
 .cat-tab.active{background:var(--gold); color:#1a1208; border-color:var(--gold)}
 
-/* grid de serviços selecionáveis */
+/* grid de serviços selecionáveis (atualizado — sem preço/duração) */
 .select-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
 @media(max-width:640px){.select-grid{grid-template-columns:1fr}}
 .select-card{
-  padding:18px; border:1px solid var(--border); border-radius:var(--radius-sm);
+  padding:22px 22px 20px; border:1px solid var(--border); border-radius:var(--radius-sm);
   background:var(--surface); cursor:pointer; transition:all .25s var(--ease);
   display:flex; gap:14px; align-items:flex-start; position:relative;
+  text-align:left; font:inherit; color:inherit;
 }
 .select-card:hover{border-color:color-mix(in srgb,var(--gold) 50%,var(--border))}
 .select-card.selected{border-color:var(--gold); background:color-mix(in srgb,var(--gold) 7%,var(--surface)); box-shadow:0 0 0 1px var(--gold) inset}
@@ -377,11 +396,25 @@ section{padding:clamp(64px,9vw,110px) 0}
 .select-card.selected .check{background:var(--gold); border-color:var(--gold)}
 .select-card .check svg{width:14px; height:14px; color:#1a1208; opacity:0; transition:opacity .2s}
 .select-card.selected .check svg{opacity:1}
-.select-card .info{flex:1; min-width:0}
-.select-card .info h4{font-family:'Cormorant Garamond',serif; font-size:1.15rem; margin-bottom:.2rem}
-.select-card .info p{font-size:.8rem; color:var(--muted); margin-bottom:.5rem}
-.select-card .info .meta{display:flex; gap:14px; font-size:.75rem; color:var(--muted)}
-.select-card .info .meta strong{color:var(--gold); font-weight:500}
+.select-card .info{flex:1; min-width:0; display:flex; flex-direction:column}
+.select-card .info h4{
+  font-family:'Cormorant Garamond',serif; font-size:1.25rem;
+  margin-bottom:.35rem; font-weight:600;
+}
+.select-card .info p{font-size:.86rem; color:var(--muted); margin-bottom:.85rem; line-height:1.55}
+.select-card .info .meta{
+  display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+  font-size:.76rem; color:var(--muted); letter-spacing:.02em;
+  margin-top:auto;
+}
+.select-card .info .meta .pro-name{
+  display:inline-flex; align-items:center; gap:.35rem;
+  color:var(--gold-deep); font-weight:500;
+}
+[data-theme="dark"] .select-card .info .meta .pro-name{color:var(--gold-soft)}
+.select-card .info .meta .consult-note{
+  color:var(--rose); font-weight:500;
+}
 
 /* profissional */
 .pro-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-bottom:2rem}
@@ -424,7 +457,7 @@ section{padding:clamp(64px,9vw,110px) 0}
 .date-pill .mm{font-size:.68rem; opacity:.75}
 
 .time-group{margin-bottom:1.8rem}
-.time-group h4{font-size:1rem; margin-bottom:.9rem; display:flex; align-items:center; gap:.5rem}
+.time-group h4{font-size:1rem; margin-bottom:.9rem; display:flex; align-items:center; gap:.5rem; flex-wrap:wrap}
 .time-group h4 .prof-badge{
   font-family:'Jost',sans-serif; font-size:.7rem; font-weight:500;
   padding:.2rem .6rem; border-radius:999px; background:var(--surface-2);
@@ -470,7 +503,7 @@ section{padding:clamp(64px,9vw,110px) 0}
 .summary-group{padding:1.2rem 1.4rem; border-bottom:1px solid var(--border)}
 .summary-group:last-child{border-bottom:none}
 .summary-group h4{font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin-bottom:.8rem}
-.summary-item{padding:.7rem 0; border-bottom:1px dashed var(--border); display:flex; justify-content:space-between; gap:1rem; font-size:.88rem}
+.summary-item{padding:.7rem 0; border-bottom:1px dashed var(--border); display:flex; justify-content:space-between; gap:1rem; font-size:.9rem}
 .summary-item:last-child{border-bottom:none; padding-bottom:0}
 .summary-item .det{color:var(--muted); font-size:.78rem; margin-top:.15rem}
 .summary-total{padding:1.2rem 1.4rem; background:var(--surface-2); display:flex; justify-content:space-between; align-items:center; font-family:'Cormorant Garamond',serif}
@@ -772,7 +805,7 @@ section{padding:clamp(64px,9vw,110px) 0}
         <div class="reveal">
           <div class="contact-item">
             <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
-            <div><h4>WhatsApp</h4><a href="https://wa.me/557199352807" target="_blank" rel="noopener">(84) 99999-9999</a></div>
+            <div><h4>WhatsApp</h4><a href="https://wa.me/557199352807" target="_blank" rel="noopener">+55 71 9935-2807</a></div>
           </div>
           <div class="contact-item">
             <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></div>
@@ -810,7 +843,7 @@ section{padding:clamp(64px,9vw,110px) 0}
 
     <div class="demo-banner" id="demo-banner">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg>
-      <span><strong>Demonstração:</strong> preços, durações e horários exibidos são exemplos configuráveis. A solicitação é enviada ao WhatsApp, mas a confirmação depende da equipe.</span>
+      <span><strong>Demonstração:</strong> os horários exibidos são exemplos configuráveis. A solicitação é enviada ao WhatsApp, mas a confirmação depende da equipe.</span>
     </div>
 
     <div class="steps-bar" id="steps-bar"></div>
@@ -871,16 +904,17 @@ section{padding:clamp(64px,9vw,110px) 0}
 <script>
 /* ============================================================
    CONFIGURAÇÃO CENTRAL — SUBSTITUIR DADOS DEMONSTRATIVOS
+   Preços e durações foram removidos. Os horários são definidos
+   apenas pelo intervalo de slot e pelo expediente.
    ============================================================ */
 const CONFIG = {
   salon: {
     name: "Espaço de Beleza Clô Brandão",
-    // ⚠️ SUBSTITUIR pelo número real em formato internacional (sem +, espaços ou traços)
     whatsapp: "557199352807",
     instagram: "https://instagram.com/",
     address: "Endereço a confirmar",
     hours: "Seg a Sáb · 9h às 19h",
-    slotInterval: 30, // minutos entre slots exibidos
+    slotInterval: 30,
     workStart: "09:00",
     workEnd: "19:00",
     bookingHorizonDays: 30,
@@ -909,42 +943,42 @@ const CONFIG = {
     {
       id: "cabelo", name: "Cabelo",
       services: [
-        { id: "corte-fem", name: "Corte feminino", desc: "Corte personalizado com finalização.", price: 80, duration: 45, pro: "clo" },
-        { id: "escova", name: "Escova", desc: "Modelagem e finalização com secador.", price: 70, duration: 45, pro: "clo" },
-        { id: "hidratacao", name: "Hidratação capilar", desc: "Tratamento de nutrição e brilho.", price: 120, duration: 60, pro: "clo" },
-        { id: "coloracao", name: "Coloração", desc: "Colorimetria personalizada. Requer avaliação prévia.", price: 220, duration: 120, pro: "clo", requiresConsult: true },
-        { id: "mechas", name: "Mechas / Luzes", desc: "Iluminação personalizada. Requer avaliação prévia.", price: 380, duration: 180, pro: "clo", requiresConsult: true },
-        { id: "penteado", name: "Penteado", desc: "Penteado para eventos e ocasiões especiais.", price: 180, duration: 90, pro: "clo" }
+        { id: "corte-fem",    name: "Corte feminino",       desc: "Corte personalizado com finalização.",                         pro: "clo" },
+        { id: "escova",       name: "Escova",               desc: "Modelagem e finalização com secador.",                         pro: "clo" },
+        { id: "hidratacao",   name: "Hidratação capilar",   desc: "Tratamento de nutrição e brilho.",                             pro: "clo" },
+        { id: "coloracao",    name: "Coloração",            desc: "Colorimetria personalizada. Requer avaliação prévia.",         pro: "clo", requiresConsult: true },
+        { id: "mechas",       name: "Mechas / Luzes",       desc: "Iluminação personalizada. Requer avaliação prévia.",           pro: "clo", requiresConsult: true },
+        { id: "penteado",     name: "Penteado",             desc: "Penteado para eventos e ocasiões especiais.",                  pro: "clo" }
       ]
     },
     {
       id: "unhas", name: "Unhas",
       services: [
-        { id: "manicure", name: "Manicure", desc: "Cutilagem, lixamento e esmaltação.", price: 45, duration: 45, pro: "gil" },
-        { id: "pedicure", name: "Pedicure", desc: "Cuidado completo dos pés.", price: 55, duration: 50, pro: "gil" },
-        { id: "esmaltacao-gel", name: "Esmaltação em gel", desc: "Maior durabilidade e brilho intenso.", price: 90, duration: 70, pro: "gil" },
-        { id: "combo-maos-pes", name: "Combo mãos e pés", desc: "Manicure + pedicure com valor combinado.", price: 90, duration: 90, pro: "gil" }
+        { id: "manicure",       name: "Manicure",         desc: "Cutilagem, lixamento e esmaltação.",   pro: "gil" },
+        { id: "pedicure",       name: "Pedicure",         desc: "Cuidado completo dos pés.",            pro: "gil" },
+        { id: "esmaltacao-gel", name: "Esmaltação em gel",desc: "Maior durabilidade e brilho intenso.", pro: "gil" },
+        { id: "combo-maos-pes", name: "Combo mãos e pés", desc: "Manicure + pedicure em uma única sessão.", pro: "gil" }
       ]
     },
     {
       id: "depilacao", name: "Depilação",
       services: [
-        { id: "dep-buco", name: "Depilação de buço", desc: "Remoção rápida de pelos faciais.", price: 25, duration: 15, pro: "gil" },
-        { id: "dep-axilas", name: "Depilação de axilas", desc: "Área pequena, execução ágil.", price: 35, duration: 20, pro: "gil" },
-        { id: "dep-meia-perna", name: "Meia perna", desc: "Depilação de meia perna.", price: 50, duration: 30, pro: "gil" },
-        { id: "dep-perna", name: "Perna completa", desc: "Depilação de perna inteira.", price: 75, duration: 45, pro: "gil" }
+        { id: "dep-buco",        name: "Depilação de buço",   desc: "Remoção rápida de pelos faciais.", pro: "gil" },
+        { id: "dep-axilas",      name: "Depilação de axilas", desc: "Área pequena, execução ágil.",     pro: "gil" },
+        { id: "dep-meia-perna",  name: "Meia perna",          desc: "Depilação de meia perna.",         pro: "gil" },
+        { id: "dep-perna",       name: "Perna completa",      desc: "Depilação de perna inteira.",      pro: "gil" }
       ]
     },
     {
       id: "sobrancelhas", name: "Sobrancelhas",
       services: [
-        { id: "design-sobr", name: "Design de sobrancelhas", desc: "Design personalizado conforme o formato do rosto.", price: 40, duration: 30, pro: "clo", requiresConsult: true }
+        { id: "design-sobr", name: "Design de sobrancelhas", desc: "Design personalizado conforme o formato do rosto.", pro: "clo", requiresConsult: true }
       ]
     },
     {
       id: "maquiagem", name: "Maquiagem",
       services: [
-        { id: "maq-social", name: "Maquiagem social", desc: "Maquiagem para eventos e ocasiões especiais.", price: 160, duration: 60, pro: "clo", requiresConsult: true }
+        { id: "maq-social", name: "Maquiagem social", desc: "Maquiagem para eventos e ocasiões especiais.", pro: "clo", requiresConsult: true }
       ]
     }
   ],
@@ -965,10 +999,8 @@ const CONFIG = {
    ============================================================ */
 const $ = (s, ctx = document) => ctx.querySelector(s);
 const $$ = (s, ctx = document) => [...ctx.querySelectorAll(s)];
-const brl = n => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const getService = id => CONFIG.categories.flatMap(c => c.services).find(s => s.id === id);
 const getPro = id => CONFIG.professionals.find(p => p.id === id);
-const formatDuration = m => m >= 60 ? `${Math.floor(m/60)}h${m%60 ? (m%60)+"min" : ""}` : `${m}min`;
 const esc = str => String(str).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 /* ============================================================
@@ -1013,9 +1045,9 @@ function navigate(view) {
 window.addEventListener("hashchange", () => navigate(location.hash.slice(1) || "home"));
 
 /* ============================================================
-   RENDER: CARDS
+   RENDER: CARDS (sem preço/duração)
    ============================================================ */
-function serviceCardHTML(s, opts = {}) {
+function serviceCardHTML(s) {
   const pro = getPro(s.pro);
   return `
     <article class="service-card">
@@ -1023,12 +1055,8 @@ function serviceCardHTML(s, opts = {}) {
       <div class="service-card-body">
         <h3>${esc(s.name)}</h3>
         <p class="desc">${esc(s.desc)}</p>
-        <div style="font-size:.8rem;color:var(--muted);margin-bottom:1rem">
-          <span>Com ${esc(pro?.name || "—")}</span>
-        </div>
         <div class="service-meta">
-          <span class="price">${brl(s.price)}</span>
-          <span class="duration">${formatDuration(s.duration)}</span>
+          <span class="pro-label">Com ${esc(pro?.name || "—")}</span>
         </div>
       </div>
     </article>`;
@@ -1091,7 +1119,7 @@ const bookingState = {
   selectedServiceIds: new Set(),
   activeCategory: "cabelo",
   selectedDate: null,
-  selectedTimes: {}, // { proId: "HH:MM" }
+  selectedTimes: {},
   client: { name: "", phone: "", notes: "", consent: false },
   errors: {}
 };
@@ -1124,7 +1152,6 @@ function groupByProfessional(services) {
 function toggleService(id) {
   if (bookingState.selectedServiceIds.has(id)) bookingState.selectedServiceIds.delete(id);
   else bookingState.selectedServiceIds.add(id);
-  // resetar data/horários se mudou serviços
   bookingState.selectedDate = null;
   bookingState.selectedTimes = {};
   renderBooking();
@@ -1162,12 +1189,16 @@ function renderStep1() {
   ).join("");
   const cards = cat.services.map(s => {
     const sel = bookingState.selectedServiceIds.has(s.id);
+    const proName = getPro(s.pro)?.name || "—";
     return `<button class="select-card ${sel ? "selected" : ""}" data-svc="${s.id}" aria-pressed="${sel}">
       <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
       <span class="info">
         <h4>${esc(s.name)}</h4>
         <p>${esc(s.desc)}</p>
-        <span class="meta"><span><strong>${brl(s.price)}</strong></span><span>${formatDuration(s.duration)}</span></span>
+        <span class="meta">
+          <span class="pro-name">Com ${esc(proName)}</span>
+          ${s.requiresConsult ? '<span class="consult-note">· Avaliação prévia</span>' : ''}
+        </span>
       </span>
     </button>`;
   }).join("");
@@ -1192,16 +1223,25 @@ function renderStep1() {
 
 function renderMiniSummary() {
   const services = getSelectedServices();
-  const totalPrice = services.reduce((a, s) => a + s.price, 0);
+  const count = services.length;
   const groups = groupByProfessional(services);
-  const items = services.map(s => `<div class="summary-item"><div><div>${esc(s.name)}</div><div class="det">Com ${esc(getPro(s.pro)?.name)}</div></div><div>${brl(s.price)}</div></div>`).join("");
+  const items = services.map(s => `
+    <div class="summary-item">
+      <div>
+        <div>${esc(s.name)}</div>
+        <div class="det">Com ${esc(getPro(s.pro)?.name)}</div>
+      </div>
+    </div>`).join("");
   const proNotes = Object.entries(groups).map(([pid, list]) => {
     const pro = getPro(pid);
-    return `<div style="font-size:.78rem;color:var(--muted);margin-top:.6rem">${esc(pro.name)}: ${formatDuration(list.reduce((a,s)=>a+s.duration,0))} em ${list.length} ${list.length===1?"serviço":"serviços"}</div>`;
+    return `<div style="font-size:.8rem;color:var(--muted);margin-top:.7rem">${esc(pro.name)}: ${list.length} ${list.length===1?"serviço":"serviços"}</div>`;
   }).join("");
   return `<div class="summary" style="margin-top:1.8rem">
     <div class="summary-group"><h4>Selecionados</h4>${items}${proNotes}</div>
-    <div class="summary-total"><span class="label">Estimativa</span><span class="val">${brl(totalPrice)}</span></div>
+    <div class="summary-total">
+      <span class="label">Serviços selecionados</span>
+      <span class="val">${count}</span>
+    </div>
   </div>`;
 }
 
@@ -1217,7 +1257,7 @@ function renderStep2() {
       <div style="min-width:0">
         <h4>${esc(p.name)}</h4>
         <small>${esc(p.role)}</small>
-        ${assigned ? `<div style="font-size:.76rem;color:var(--muted);margin-top:.3rem">${list.map(s => esc(s.name)).join(" · ")}</div>` : ""}
+        ${assigned ? `<div style="font-size:.78rem;color:var(--muted);margin-top:.3rem">${list.map(s => esc(s.name)).join(" · ")}</div>` : ""}
       </div>
       <span class="assigned ${assigned ? "" : "none"}">${assigned ? `${list.length} ${list.length===1?"serviço":"serviços"}` : "Sem serviços"}</span>
     </div>`;
@@ -1225,8 +1265,10 @@ function renderStep2() {
 
   const groupsInfo = Object.entries(groups).map(([pid, list]) => {
     const pro = getPro(pid);
-    const dur = list.reduce((a, s) => a + s.duration, 0);
-    return `<div class="summary-row"><span class="k">${esc(pro.name)}</span><span class="v">${list.length} ${list.length===1?"serviço":"serviços"} · ${formatDuration(dur)}</span></div>`;
+    return `<div class="summary-row">
+      <span class="k">${esc(pro.name)}</span>
+      <span class="v">${list.length} ${list.length===1?"serviço":"serviços"}</span>
+    </div>`;
   }).join("");
 
   return `
@@ -1249,7 +1291,6 @@ function generateDates() {
   for (let i = 0; i < CONFIG.salon.bookingHorizonDays; i++) {
     const d = new Date(today);
     d.setDate(today.getDate() + i);
-    // pula domingos (fechado)
     if (d.getDay() === 0) continue;
     arr.push(d);
   }
@@ -1269,12 +1310,9 @@ function generateSlots() {
   return slots;
 }
 
-// Simula indisponibilidade de alguns slots (para demonstrar estados)
 function isSlotAvailable(proId, slot) {
-  // demo: slots com final ":00" em horários "12:xx" e depois das 18h ficam indisponíveis
   if (slot.startsWith("12:")) return false;
   if (slot >= "18:30") return false;
-  // demo: alguns slots ocupados aleatoriamente (determinístico por pro+slot)
   const hash = (proId + slot).split("").reduce((a,c)=>a+c.charCodeAt(0),0);
   return hash % 7 !== 0;
 }
@@ -1324,7 +1362,7 @@ function renderStep3() {
     <div class="summary">
       <div class="summary-group">
         <h4>Horários escolhidos</h4>
-        ${Object.entries(groups).map(([pid, list]) => {
+        ${Object.entries(groups).map(([pid]) => {
           const pro = getPro(pid);
           const t = bookingState.selectedTimes[pid] || "—";
           return `<div class="summary-row"><span class="k">${esc(pro.name)}</span><span class="v">${t}</span></div>`;
@@ -1378,7 +1416,6 @@ function renderStep4() {
 function renderStep5() {
   const services = getSelectedServices();
   const groups = groupByProfessional(services);
-  const totalPrice = services.reduce((a, s) => a + s.price, 0);
   const d = bookingState.selectedDate;
   const dateObj = d ? new Date(d + "T12:00:00") : null;
   const dateStr = dateObj ? dateObj.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" }) : "—";
@@ -1390,9 +1427,8 @@ function renderStep5() {
       return `<div class="summary-item">
         <div>
           <div>${esc(s.name)}</div>
-          <div class="det">${esc(pro.name)} · ${idx===0 ? time : "em sequência"} · ${formatDuration(s.duration)}</div>
+          <div class="det">${esc(pro.name)} · ${idx===0 ? time : "em sequência"}</div>
         </div>
-        <div>${brl(s.price)}</div>
       </div>`;
     }).join("");
   }).join("");
@@ -1414,10 +1450,6 @@ function renderStep5() {
       <div class="summary-group">
         <h4>Serviços</h4>
         ${items}
-      </div>
-      <div class="summary-total">
-        <span class="label">Estimativa total</span>
-        <span class="val">${brl(totalPrice)}</span>
       </div>
     </div>
     <div class="demo-banner" style="margin-top:0">
@@ -1505,12 +1537,11 @@ function validateClient() {
 }
 
 /* ============================================================
-   GERAÇÃO DA MENSAGEM WHATSAPP
+   GERAÇÃO DA MENSAGEM WHATSAPP (sem preços/durações)
    ============================================================ */
 function buildWhatsAppMessage() {
   const services = getSelectedServices();
   const groups = groupByProfessional(services);
-  const totalPrice = services.reduce((a, s) => a + s.price, 0);
   const d = bookingState.selectedDate;
   const dateObj = d ? new Date(d + "T12:00:00") : null;
   const dateStr = dateObj ? dateObj.toLocaleDateString("pt-BR") : "—";
@@ -1526,8 +1557,6 @@ function buildWhatsAppMessage() {
       items += `\n${n}. ${s.name}\n`;
       items += `   Profissional: ${pro.name}\n`;
       items += `   Horário: ${idx === 0 ? time : "em sequência"}\n`;
-      items += `   Duração: ${formatDuration(s.duration)}\n`;
-      items += `   Valor: ${brl(s.price)}\n`;
       n++;
     });
   });
@@ -1545,8 +1574,6 @@ WhatsApp: ${c.phone}
 *Data solicitada:* ${dateStr}
 *Serviços selecionados*
 ${items}
-*Estimativa total:* ${brl(totalPrice)}
-
 ${c.notes ? `*Observações:* ${c.notes}\n\n` : ""}Este é um pedido de agendamento e ainda depende de confirmação do estabelecimento.
 
 Obrigada!`;
@@ -1557,11 +1584,7 @@ Obrigada!`;
 function submitBooking() {
   const { msg, protocol } = buildWhatsAppMessage();
   const url = `https://wa.me/${CONFIG.salon.whatsapp}?text=${encodeURIComponent(msg)}`;
-
-  // Abrir WhatsApp em nova aba
   window.open(url, "_blank", "noopener");
-
-  // Exibir tela de sucesso
   renderSuccess(protocol);
 }
 
